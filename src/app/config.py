@@ -32,6 +32,11 @@ class Settings(BaseSettings):
 
     # Browser configuration
     HEADLESS: bool = True
+    TIMEOUT_MS: int = 30000
+
+    # Stealth / anti-bot configuration
+    STEALTH_ENABLED: bool = True
+    USER_AGENT: str | None = None
 
 
 def get_settings() -> Settings:

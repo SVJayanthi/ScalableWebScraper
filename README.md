@@ -20,6 +20,8 @@ Environment variables (see `.env.example`):
 - `SAVE_DIR` output directory
 - Optional CSS selector overrides for the login flow
 - Logging controls: `LOG_JSON`, `LOG_LEVEL`
+ - Browser controls: `HEADLESS`, `TIMEOUT_MS`
+ - Stealth controls: `STEALTH_ENABLED`, `USER_AGENT`
 
 ## Usage
 - Run the scraper: `python -m src.app.cli scrape`
@@ -31,6 +33,20 @@ Outputs are saved as `.html` files in `SAVE_DIR`.
 - By default, the browser runs headless. To see the browser window:
   - CLI override: `python -m src.app.cli scrape --no-headless`
   - Or set in `.env`: `HEADLESS=false`
+
+### Timeouts
+- Default timeout for actions and navigation is configurable:
+  - `.env`: `TIMEOUT_MS=45000`
+  - CLI override per run:
+    - `python -m src.app.cli scrape --timeout-ms 60000`
+    - `python -m src.app.cli test-stealth --timeout-ms 60000`
+
+### Stealth mode
+- Stealth is enabled by default. Configure via:
+  - `.env`: `STEALTH_ENABLED=true|false`
+  - Optional fixed user agent: set `USER_AGENT` (leave empty to randomize per run)
+- Test stealth against a detection page and save a screenshot:
+  - `python -m src.app.cli test-stealth --output stealth.png`
 
 ## Development
 - Lint: `python -m ruff check .`
